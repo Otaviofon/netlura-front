@@ -1,0 +1,581 @@
+/* =====================================================
+   NETFLIX STYLE - Estilos Inspirados na Netflix
+   ===================================================== */
+
+/* Reset e Variáveis CSS */
+:root {
+    --netflix-red: #E50914;
+    /* Vermelho característico da Netflix */
+    --dark-bg: #141414;
+    /* Fundo escuro principal */
+    --darker-bg: #0f0f0f;
+    /* Fundo ainda mais escuro */
+    --text-primary: #ffffff;
+    /* Cor do texto principal (branco) */
+    --text-secondary: #b3b3b3;
+    /* Cor do texto secundário (cinza claro) */
+    --border-color: #333333;
+    /* Cor das bordas */
+    --font-primary: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    /* Família de fontes principal */
+    --transition: 0.3s ease-in-out;
+    /* Duração e tipo de transição suave */
+}
+
+* {
+    margin: 0;
+    /* Remove todas as margens padrão */
+    padding: 0;
+    /* Remove todos os espaçamentos internos padrão */
+    box-sizing: border-box;
+    /* Inclui bordas e padding no cálculo da largura/altura total */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Faz a rolagem suave ao navegar por âncoras */
+    font-size: 16px;
+    /* Define o tamanho base da fonte */
+}
+
+ul, ol {
+    list-style: none; /* Remove todos os marcadores de listas */
+}
+
+/* Light Mode */
+.light-mode {
+    --netflix-red: #E50914; /* Mantém o vermelho */
+    --dark-bg: #f5f5f5; /* Fundo claro */
+    --darker-bg: #ffffff; /* Fundo branco */
+    --text-primary: #000000; /* Texto preto */
+    --text-secondary: #666666; /* Texto cinza escuro */
+    --border-color: #cccccc; /* Bordas cinzas */
+}
+
+.light-mode main {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%); /* Degradê claro */
+}
+
+.light-mode .profile-avatar {
+    background-color: #f9f9f9; /* Fundo claro para avatares */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.light-mode .theme-toggle {
+    background: rgba(255, 255, 255, 0.8); /* Fundo branco semi-transparente */
+    color: #000000; /* Ícone preto */
+}
+
+.light-mode .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.2); /* Fundo preto semi-transparente ao passar o mouse no light mode */
+}
+
+body {
+    font-family: var(--font-primary);
+    /* Aplica a família de fontes definida */
+    background-color: var(--darker-bg);
+    /* Define a cor de fundo */
+    color: var(--text-primary);
+    /* Define a cor do texto */
+    overflow-x: hidden;
+    /* Esconde a barra de rolagem horizontal */
+}
+
+/* Main e Profile Selection */
+main {
+    display: flex;
+    /* Usa flexbox para layout */
+    justify-content: center;
+    /* Centraliza itens horizontalmente */
+    min-height: 100vh;
+    /* Altura mínima de 100% da viewport */
+    background: linear-gradient(135deg, var(--darker-bg) 0%, #1a1a1a 100%);
+    /* Fundo com degradê */
+    padding: 20px;
+    /* Espaçamento interno */
+    position: relative;
+    /* Para posicionar o botão de toggle */
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute; /* Posicionamento absoluto */
+    top: 20px; /* Distância do topo */
+    right: 20px; /* Distância da direita */
+    background: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente */
+    border: none; /* Remove a borda */
+    border-radius: 50%; /* Bordas arredondadas */
+    width: 50px; /* Largura */
+    height: 50px; /* Altura */
+    font-size: 24px; /* Tamanho da fonte */
+    color: var(--text-primary); /* Cor do texto */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: all var(--transition); /* Transição suave */
+    z-index: 1000; /* Fica acima de outros elementos */
+    display: flex; /* Usa flexbox */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2); /* Fundo branco semi-transparente ao passar o mouse */
+    transform: scale(1.1); /* Aumenta ligeiramente */
+}
+
+.profile-selection {
+    text-align: center;
+    /* Centraliza o texto */
+    width: 100%;
+    /* Ocupa toda a largura disponível */
+    max-width: 1000px;
+    /* Limita a largura máxima */
+    animation: fadeIn 0.6s ease-in;
+    /* Aplica animação de entrada */
+}
+
+.profile-selection h1 {
+    font-size: 3.5rem;
+    /* Tamanho grande da fonte */
+    font-weight: 700;
+    /* Peso da fonte (negrito) */
+    margin-bottom: 60px;
+    /* Margem inferior */
+    letter-spacing: 1px;
+    /* Espaçamento entre letras */
+    text-transform: uppercase;
+    /* Transforma texto em maiúsculo */
+    background: linear-gradient(90deg, var(--text-primary) 0%, var(--netflix-red) 100%);
+    /* Fundo com degradê */
+    -webkit-background-clip: text;
+    /* Clipa o fundo ao texto (Safari/Chrome) */
+    -webkit-text-fill-color: transparent;
+    /* Preenche texto com transparência para mostrar degradê */
+    background-clip: text;
+    /* Clipa o fundo ao texto */
+}
+
+/* Profiles Grid */
+.profiles {
+    list-style: none; /* Remove marcadores da lista */
+    display: flex; /* Usa flexbox */
+    flex-direction: row; /* Direção horizontal */
+    gap: 20px; /* Espaço entre itens */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    margin-bottom: 20px; /* Margem inferior */
+    flex-wrap: nowrap; /* Não permte quebra de linha */
+}
+
+.profile-item {
+    transition: transform var(--transition); /* Transição suave para transformações */
+}
+
+.profile-item:hover {
+    transform: scale(1.05); /* Aumenta o tamanho ao passar o mouse */
+}
+
+/* Profile Card */
+.profile {
+    position: relative;
+    /* Posicionamento relativo */
+    cursor: pointer;
+    /* Cursor de ponteiro */
+}
+
+.profile-button {
+    background: none;
+    /* Sem fundo */
+    border: none;
+    /* Sem borda */
+    padding: 0;
+    /* Sem padding */
+    cursor: pointer;
+    /* Cursor de ponteiro */
+    width: 100%;
+    /* Largura total */
+    transition: all var(--transition);
+    /* Transição suave para todas as propriedades */
+    position: relative;
+    /* Posicionamento relativo */
+}
+
+.profile-button:focus {
+    outline: 3px solid var(--netflix-red);
+    /* Contorno vermelho para foco */
+    outline-offset: -3px;
+    /* Offset do contorno */
+    border-radius: 8px;
+    /* Bordas arredondadas */
+}
+
+/* Profile Avatar */
+.profile-avatar {
+    position: relative;
+    /* Posicionamento relativo */
+    margin: 0;
+    /* Sem margem */
+    overflow: hidden;
+    /* Esconde conteúdo que ultrapassa */
+    border-radius: 8px;
+    /* Bordas arredondadas */
+    background-color: var(--dark-bg);
+    /* Cor de fundo */
+    aspect-ratio: 1;
+    /* Proporção 1:1 */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Direção vertical */
+    align-items: center;
+    /* Centraliza horizontalmente */
+    justify-content: flex-end;
+    /* Alinha ao final */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    /* Sombra */
+    transition: all var(--transition);
+    /* Transição suave */
+    width: 150px;
+    /* Largura fixa */
+    height: 150px;
+    /* Altura fixa */
+}
+
+.profile-button:hover .profile-avatar {
+    box-shadow: 0 12px 32px rgba(229, 9, 20, 0.4);
+    /* Sombra vermelha ao passar o mouse */
+    transform: scale(1.02);
+    /* Aumenta ligeiramente */
+}
+
+.profile-avatar img {
+    width: 100%;
+    /* Largura total */
+    height: 100%;
+    /* Altura total */
+    object-fit: cover;
+    /* Cobre o container mantendo proporção */
+    display: block;
+    /* Remove espaço extra abaixo */
+    transition: filter var(--transition);
+    /* Transição suave para filtro */
+}
+
+
+.profile-button:hover .profile-avatar img {
+    filter: brightness(0.7) blur(2px);
+    /* Escurece e desfoca a imagem ao passar o mouse */
+}
+
+.profile-avatar figcaption {
+    position: absolute;
+    /* Posicionamento absoluto */
+    bottom: 0;
+    /* Alinhado à base */
+    left: 0;
+    /* Alinhado à esquerda */
+    right: 0;
+    /* Alinhado à direita */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    /* Fundo com degradê */
+    color: var(--text-primary);
+    /* Cor do texto */
+    padding: 20px 15px 15px;
+    /* Padding interno */
+    font-size: 1.1rem;
+    /* Tamanho da fonte */
+    font-weight: 600;
+    /* Peso da fonte */
+    width: 100%;
+    /* Largura total */
+    transform: translateY(10px);
+    /* Move para baixo */
+    opacity: 0;
+    /* Inicialmente invisível */
+    transition: all var(--transition);
+    /* Transição suave */
+}
+
+.profile-button:hover .profile-avatar figcaption {
+    transform: translateY(0);
+    /* Move para posição normal */
+    opacity: 1;
+    /* Torna visível */
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        /* Começa invisível */
+        transform: translateY(20px);
+        /* Começa deslocado para baixo */
+    }
+
+    to {
+        opacity: 1;
+        /* Termina visível */
+        transform: translateY(0);
+        /* Termina na posição normal */
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7);
+        /* Sombra inicial e final */
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(229, 9, 20, 0);
+        /* Sombra expandida no meio */
+    }
+}
+
+/* Responsividade */
+@media (min-width: 1400px) {
+    .profile-selection {
+        max-width: 1400px;
+        /* Largura máxima maior para telas ultra-wide */
+    }
+
+    .profile-selection h1 {
+        font-size: 4.5rem;
+        /* Título ainda maior */
+        margin-bottom: 100px;
+        /* Margem maior */
+    }
+
+    .profiles {
+        gap: 10px; /* Espaço maior entre perfis */
+    }
+
+    .profile-avatar {
+        width: 200px;
+        /* Avatares maiores */
+        height: 200px;
+        /* Avatares maiores */
+    }
+}
+
+@media (min-width: 1200px) {
+    .profile-selection h1 {
+        font-size: 4rem;
+        /* Título maior em telas grandes */
+        margin-bottom: 80px;
+        /* Margem maior */
+    }
+
+    .profiles {
+        gap: 60px; /* Espaço maior entre perfis */
+    }
+
+    .profile-avatar {
+        width: 180px;
+        /* Avatares maiores */
+        height: 180px;
+        /* Avatares maiores */
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .profile-selection h1 {
+        font-size: 3.8rem;
+        /* Título ligeiramente menor */
+        margin-bottom: 70px;
+        /* Margem ajustada */
+    }
+
+    .profiles {
+        gap: 50px; /* Espaço médio */
+    }
+
+    .profile-avatar {
+        width: 170px;
+        /* Avatares médios */
+        height: 170px;
+        /* Avatares médios */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+    .profile-selection h1 {
+        font-size: 3rem;
+        /* Título para tablets */
+        margin-bottom: 50px;
+        /* Margem ajustada */
+    }
+
+    .profiles {
+        gap: 40px; /* Espaço padrão */
+    }
+
+    .profile-avatar {
+        width: 160px;
+        /* Avatares para tablets */
+        height: 160px;
+        /* Avatares para tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-selection h1 {
+        font-size: 2.5rem;
+        /* Tamanho menor da fonte em telas médias */
+        margin-bottom: 40px;
+        /* Margem inferior reduzida */
+    }
+
+    .profiles {
+        gap: 30px; /* Espaço reduzido entre itens */
+    }
+
+    .profile-avatar figcaption {
+        font-size: 0.95rem;
+        /* Fonte menor para legenda */
+        padding: 15px 10px 10px;
+        /* Padding reduzido */
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .profile-selection h1 {
+        font-size: 2.2rem;
+        /* Título para mobile grande */
+        margin-bottom: 35px;
+        /* Margem ajustada */
+    }
+
+    .profiles {
+        gap: 25px;
+        /* Espaço menor */
+    }
+
+    .profile-avatar {
+        width: 140px;
+        /* Avatares menores */
+        height: 140px;
+        /* Avatares menores */
+    }
+
+    .profile-avatar figcaption {
+        font-size: 0.9rem;
+        /* Fonte menor */
+        padding: 12px 8px 8px;
+        /* Padding reduzido */
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        min-height: auto;
+        /* Altura automática em telas pequenas */
+        padding: 40px 20px;
+        /* Padding maior */
+    }
+
+    u1{
+        
+        flex-direction: column;
+        /* perfils em coluna */
+         gap: 20px; /* Espaço menor entre itens */      
+
+    }
+
+    .profile-selection h1 {
+        font-size: 4rem;
+        /* Fonte ainda maior */
+        margin-bottom: 30px;
+        /* Margem reduzida */
+    }
+
+    .profiles {
+        flex-direction: row; /* Mantém horizontal em telas pequenas */
+        gap: 20px; /* Espaço menor */
+        flex-wrap: nowrap; /* Não quebra linha */
+    }
+
+    .profile-avatar {
+        aspect-ratio: 1;
+        /* Mantém proporção quadrada */
+    }
+
+    .profile-avatar figcaption {
+        font-size: 0.85rem;
+        /* Fonte pequena */
+    }
+}
+
+/* Orientação Landscape */
+@media (orientation: landscape) and (max-height: 500px) {
+    main {
+        min-height: 100vh;
+        /* Mantém altura total em landscape */
+        padding: 10px;
+        /* Padding reduzido */
+    }
+
+    .profile-selection h1 {
+        font-size: 1.8rem;
+        /* Título menor em landscape */
+        margin-bottom: 20px;
+        /* Margem reduzida */
+    }
+
+    .profiles {
+        gap: 15px;
+        /* Espaço menor entre perfis */
+    }
+
+    .profile-avatar {
+        width: 100px;
+        /* Avatares menores em landscape */
+        height: 100px;
+        /* Avatares menores em landscape */
+    }
+}
+
+/* Scrollbar customizado */
+::-webkit-scrollbar {
+    width: 10px;
+    /* Largura da barra de rolagem */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+    /* Fundo da trilha */
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--netflix-red);
+    /* Cor do polegar */
+    border-radius: 5px;
+    /* Bordas arredondadas */
+    transition: background var(--transition);
+    /* Transição suave */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff0b17;
+    /* Cor ao passar o mouse */
+}
+
+/* Accessibility */
+a:focus,
+button:focus {
+    outline: 3px solid var(--netflix-red);
+    /* Contorno vermelho para foco */
+    outline-offset: 2px;
+    /* Offset do contorno */
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: white;
+        /* Fundo branco para impressão */
+        color: black;
+        /* Texto preto para impressão */
+    }
+}

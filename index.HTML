@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Selecione um perfil para começar a assistir seus filmes e séries favoritos na Netflix">
+    <title>Netflix - Selecionar Perfil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar entre modo escuro e claro">
+            🌙
+        </button>
+        <section class="profile-selection">
+            <h1>Quem está assistindo?</h1>
+            
+            <ul class="profiles" role="list">
+                <li class="profile-item" role="listitem">
+                   <a href="catalogo/catalogo.html" class="profile-link">
+                    <article class="profile">
+                        <button class="profile-button" aria-label="Selecionar Perfil Rhanni">
+                            <figure class="profile-avatar">
+                                <img src="/assets/perfil-1.jpg" alt="Um jogador de futebol fazendo a sua comemoração">
+                                <figcaption>Rhanni</figcaption>
+                            </figure>
+                        </button>
+                    </article>
+                </li>
+                
+                <li class="profile-item" role="listitem">
+                    <a href="catalogo/catalogo.html" class="profile-link">
+                        <button class="profile-button" aria-label="Selecionar Perfil Maju">
+                            <figure class="profile-avatar">
+                                <img src="/assets/perfil-2.jpg" alt="Imagem de um boné azul">
+                                <figcaption>Maju</figcaption>
+                            </figure>
+                        </button>
+                    </article>
+                </li>
+                
+                <li class="profile-item" role="listitem">
+                    <a href="catalogo/catalogo.html" class="profile-link">
+                        <button class="profile-button" aria-label="Selecionar Perfil Otavio">
+                            <figure class="profile-avatar">
+                                <img src="/assets/perfil-3.jpg" alt="Imagem de um carro da formula1">
+                                <figcaption>Otavio</figcaption>
+                            </figure>
+                        </button>
+                    </article>
+                </li>
+                
+                <li class="profile-item" role="listitem">
+                    <a href="catalogo/catalogo.html" class="profile-link">
+                        <button class="profile-button" aria-label="Selecionar Perfil Miguelzinho">
+                            <figure class="profile-avatar">
+                                <img src="/assets/perfil-4.jpg" alt="Imagem de um boné azul">
+                                <figcaption>Miguelzinho</figcaption>
+                            </figure>
+                        </button>
+                    </article>
+                </li>
+            </ul>
+                       
+                       
+                     </button>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        // Funcionalidade de Dark/Light Mode
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Verifica se há preferência salva no localStorage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        // Alterna o tema ao clicar no botão
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            // Atualiza o ícone e salva a preferência
+            if (body.classList.contains('light-mode')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Armazenar perfil ativo no localStorage
+        const profileLinks = document.querySelectorAll('.profile-link');
+        profileLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const name = link.querySelector('figcaption').textContent;
+                const imgSrc = link.querySelector('img').src;
+                localStorage.setItem('perfilAtivoNome', name);
+                localStorage.setItem('perfilAtivoImagem', imgSrc);
+            });
+        });
+    </script>
+   
+   
+   
+   
+
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>
